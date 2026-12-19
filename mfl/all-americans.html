@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a0b0c">
+<meta name="description" content="Stats, standings, records and Hall of Fame for the Minecraft Football League (MFL).">
+<title>Pro Bowl &middot; MFL &middot; MSSN</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://mc-heads.net">
+<script>
+  function mcHeadFailed(img) {
+    var rest = (img.getAttribute('data-fallback') || '').split(' ').filter(Boolean);
+    if (!rest.length) { img.remove(); return; }
+    img.setAttribute('data-fallback', rest.slice(1).join(' '));
+    img.src = rest[0];
+  }
+</script>
+<link rel="stylesheet" href="static/style.css?v=0cecc2e9bf">
+<script data-goatcounter="https://mssn.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<link rel="icon" type="image/png" href="static/mfl-logo.png">
+<link rel="apple-touch-icon" href="static/mfl-logo.png">
+</head>
+<body class="league-mfl">
+
+<nav class="site-nav">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img class="" src="static/mfl-logo.png" alt="MFL">
+      <span class="brand-text">
+        <div class="brand-main">MSSN</div>
+        <div class="brand-sub">MFL stats</div>
+      </span>
+    </a>
+    <details class="league-switch">
+      <summary aria-label="Switch league"><span class="ls-code">MFL</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <div class="ls-menu">
+        <div class="ls-head">MSSN leagues</div>
+        <a class="ls-item " href="../all-americans.html">
+<img src="../static/mcfl-logo.png" alt="">          <span class="ls-text"><strong>MCFL</strong><span>College &middot; Minecraft College Football League</span></span>
+        </a>
+        <a class="ls-item active" href="../mfl/all-americans.html" aria-current="true">
+<img src="../static/mfl-logo.png" alt="">          <span class="ls-text"><strong>MFL</strong><span>Pro &middot; Minecraft Football League</span></span>
+<svg class="ls-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg>        </a>
+      </div>
+    </details>
+    <div class="nav-links">
+      <a class="nav-link " href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5 10v10h14V10"/></svg><span>Home</span></a>
+      <a class="nav-link " href="stats.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M12 20V4M20 20v-7"/></svg><span>Stats</span></a>
+      <a class="nav-link " href="players.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M2 20c0-3.3 3.1-6 7-6s7 2.7 7 6"/><path d="M16 6.2a3 3 0 0 1 0 5.8M22 20c0-2.8-2.3-5.2-5.5-5.9"/></svg><span>Players</span></a>
+      <a class="nav-link " href="teams.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 6v6c0 5 3.4 8.4 8 10 4.6-1.6 8-5 8-10V6l-8-4Z"/></svg><span>Teams</span></a>
+      <a class="nav-link " href="standings.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/></svg><span>Standings</span></a>
+      <a class="nav-link " href="games.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/></svg><span>Schedule</span></a>
+      <a class="nav-link " href="hof.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.5 6 .9-4.35 4.2 1 6L12 16.8 6.6 19.6l1-6L3.3 9.4l6-.9L12 3Z"/></svg><span>Hall of Fame</span></a>
+      <a class="nav-link active" href="history.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.1 13a9 9 0 1 0 2.6-6.4L3 9"/><path d="M3 4v5h5"/><path d="M12 8v5l3 2"/></svg><span>History</span></a>
+      <a class="nav-link " href="../17-0/index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c3 2.5 5 6 5 10a5 5 0 0 1-10 0c0-4 2-7.5 5-10Z"/><path d="M9 12h6M12 9v6"/></svg><span>17&ndash;0</span></a>
+    </div>
+  </div>
+</nav>
+
+
+<main>
+<section class="hero">
+  <div class="hero-lines"></div>
+  <div class="wrap">
+    <div class="crumb"><a href="history.html">History</a> <span>/</span> <span>Pro Bowl</span></div>
+    <span class="eyebrow">MFL archive</span>
+    <h1 class="hero-title">Pro Bowl</h1>
+    <p class="hero-sub">Every season's Pro Bowl teams, by conference.</p>
+  </div>
+</section>
+<div class="wrap">
+  <div class="stats-toolbar">
+    <div class="pill-tabs" data-tabs="aa" role="tablist">
+      <button class="pill-tab active" data-tab="s21" role="tab" aria-selected="true">Season 21</button>
+    </div>
+  </div>
+  <div class="tab-panel" data-group="aa" data-panel="s21" >
+    <div class="record-cols">
+      <div class="card record-col table-card">
+        <div class="rc-head"><h3>Warm Conference</h3></div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">QB1</span>
+            <span class="avatar" style="--c:#ffaa1e"><span class="avatar-initial">V</span><img src="https://mc-heads.net/avatar/6b47f2371a384e4a83cd6826edd49c0e/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/Vx3sty/64 https://minotar.net/helm/6b47f2371a384e4a83cd6826edd49c0e/64 https://crafatar.com/avatars/6b47f2371a384e4a83cd6826edd49c0e?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/vx3sty.html">Vx3sty</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#ffaa1e" title="Blazes"><img src="team_logos/Blazes.png" alt="" loading="lazy" onerror="this.remove()"></span>Blazes</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">QB2</span>
+            <span class="avatar" style="--c:#e6461e"><span class="avatar-initial">B</span><img src="https://mc-heads.net/avatar/5b32c015bf2a4080a490c4b6b4e042d7/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/beefourr/64 https://minotar.net/helm/5b32c015bf2a4080a490c4b6b4e042d7/64 https://crafatar.com/avatars/5b32c015bf2a4080a490c4b6b4e042d7?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/beefourr.html">beefourr</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#e6461e" title="Magmas"><img src="team_logos/Magmas.png" alt="" loading="lazy" onerror="this.remove()"></span>Magmas</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">WR1</span>
+            <span class="avatar" style="--c:#3ca03c"><span class="avatar-initial">B</span><img src="https://mc-heads.net/avatar/cde84237fb0b4225a27b2c0e3c3f7915/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/B0TZ_/64 https://minotar.net/helm/cde84237fb0b4225a27b2c0e3c3f7915/64 https://crafatar.com/avatars/cde84237fb0b4225a27b2c0e3c3f7915?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/b0tz.html">B0TZ_</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#3ca03c" title="Gators"><img src="team_logos/Gators.png" alt="" loading="lazy" onerror="this.remove()"></span>Gators</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">WR2</span>
+            <span class="avatar" style="--c:#ffaa1e"><span class="avatar-initial">1</span><img src="https://mc-heads.net/avatar/b8d559e9cf624784ac5c021361a2d248/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/1e36/64 https://minotar.net/helm/b8d559e9cf624784ac5c021361a2d248/64 https://crafatar.com/avatars/b8d559e9cf624784ac5c021361a2d248?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/1e36.html">1e36</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#ffaa1e" title="Blazes"><img src="team_logos/Blazes.png" alt="" loading="lazy" onerror="this.remove()"></span>Blazes</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">WR3</span>
+            <span class="avatar" style="--c:#ebebeb"><span class="avatar-initial">C</span><img src="https://mc-heads.net/avatar/430e49c1f369429b8d50dcec80fe3526/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/Cxozy/64 https://minotar.net/helm/430e49c1f369429b8d50dcec80fe3526/64 https://crafatar.com/avatars/430e49c1f369429b8d50dcec80fe3526?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/cxozy.html">Cxozy</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#ebebeb" title="Ghasts"><img src="team_logos/Ghasts.png" alt="" loading="lazy" onerror="this.remove()"></span>Ghasts</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">WR4</span>
+            <span class="avatar" style="--c:#e6461e"><span class="avatar-initial">N</span><img src="https://mc-heads.net/avatar/6aa05cc33f68454f8ae761a5eca16f48/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/NotQC1/64 https://minotar.net/helm/6aa05cc33f68454f8ae761a5eca16f48/64 https://crafatar.com/avatars/6aa05cc33f68454f8ae761a5eca16f48?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/notqc1.html">NotQC1</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#e6461e" title="Magmas"><img src="team_logos/Magmas.png" alt="" loading="lazy" onerror="this.remove()"></span>Magmas</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">OL1</span>
+            <span class="avatar" style="--c:#ebebeb"><span class="avatar-initial">D</span><img src="https://mc-heads.net/avatar/dcb50bd4152647568da3ff27fbe10b31/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/DragonBallZ/64 https://minotar.net/helm/dcb50bd4152647568da3ff27fbe10b31/64 https://crafatar.com/avatars/dcb50bd4152647568da3ff27fbe10b31?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/dragonballz.html">DragonBallZ</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#ebebeb" title="Ghasts"><img src="team_logos/Ghasts.png" alt="" loading="lazy" onerror="this.remove()"></span>Ghasts</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">OL2</span>
+            <span class="avatar" style="--c:#ffaa1e"><span class="avatar-initial">S</span><img src="https://mc-heads.net/avatar/f863ac66a6ee4ab68d97cb291f7a37dd/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/Someb0ddy/64 https://minotar.net/helm/f863ac66a6ee4ab68d97cb291f7a37dd/64 https://crafatar.com/avatars/f863ac66a6ee4ab68d97cb291f7a37dd?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/someb0ddy.html">Someb0ddy</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#ffaa1e" title="Blazes"><img src="team_logos/Blazes.png" alt="" loading="lazy" onerror="this.remove()"></span>Blazes</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">MLB1</span>
+            <span class="avatar" style="--c:#ebebeb"><span class="avatar-initial">B</span><img src="https://mc-heads.net/avatar/1c9108eed4c446cc832aced410369b32/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/Buhgor/64 https://minotar.net/helm/1c9108eed4c446cc832aced410369b32/64 https://crafatar.com/avatars/1c9108eed4c446cc832aced410369b32?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/buhgor.html">Buhgor</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#ebebeb" title="Ghasts"><img src="team_logos/Ghasts.png" alt="" loading="lazy" onerror="this.remove()"></span>Ghasts</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">MLB2</span>
+            <span class="avatar" style="--c:#ffaa1e"><span class="avatar-initial">1</span><img src="https://mc-heads.net/avatar/b8d559e9cf624784ac5c021361a2d248/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/1e36/64 https://minotar.net/helm/b8d559e9cf624784ac5c021361a2d248/64 https://crafatar.com/avatars/b8d559e9cf624784ac5c021361a2d248?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/1e36.html">1e36</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#ffaa1e" title="Blazes"><img src="team_logos/Blazes.png" alt="" loading="lazy" onerror="this.remove()"></span>Blazes</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">CB1</span>
+            <span class="avatar" style="--c:#ffaa1e"><span class="avatar-initial">V</span><img src="https://mc-heads.net/avatar/6b47f2371a384e4a83cd6826edd49c0e/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/Vx3sty/64 https://minotar.net/helm/6b47f2371a384e4a83cd6826edd49c0e/64 https://crafatar.com/avatars/6b47f2371a384e4a83cd6826edd49c0e?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/vx3sty.html">Vx3sty</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#ffaa1e" title="Blazes"><img src="team_logos/Blazes.png" alt="" loading="lazy" onerror="this.remove()"></span>Blazes</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">CB2</span>
+            <span class="avatar" style="--c:#ebebeb"><span class="avatar-initial">A</span><img src="https://mc-heads.net/avatar/923b4f2c63834738b457abee7bdc607b/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/Avoidss/64 https://minotar.net/helm/923b4f2c63834738b457abee7bdc607b/64 https://crafatar.com/avatars/923b4f2c63834738b457abee7bdc607b?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/avoidss.html">Avoidss</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#ebebeb" title="Ghasts"><img src="team_logos/Ghasts.png" alt="" loading="lazy" onerror="this.remove()"></span>Ghasts</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">CB3</span>
+            <span class="avatar" style="--c:#ffaa1e"><span class="avatar-initial">N</span><img src="https://mc-heads.net/avatar/9655f153c6684b65a160720e5bc48a11/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/NotDew/64 https://minotar.net/helm/9655f153c6684b65a160720e5bc48a11/64 https://crafatar.com/avatars/9655f153c6684b65a160720e5bc48a11?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/notdew.html">NotDew</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#ffaa1e" title="Blazes"><img src="team_logos/Blazes.png" alt="" loading="lazy" onerror="this.remove()"></span>Blazes</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">CB4</span>
+            <span class="avatar" style="--c:#3ca03c"><span class="avatar-initial">B</span><img src="https://mc-heads.net/avatar/cde84237fb0b4225a27b2c0e3c3f7915/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/B0TZ_/64 https://minotar.net/helm/cde84237fb0b4225a27b2c0e3c3f7915/64 https://crafatar.com/avatars/cde84237fb0b4225a27b2c0e3c3f7915?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/b0tz.html">B0TZ_</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#3ca03c" title="Gators"><img src="team_logos/Gators.png" alt="" loading="lazy" onerror="this.remove()"></span>Gators</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">DL1</span>
+            <span class="avatar" style="--c:#ebebeb"><span class="avatar-initial">D</span><img src="https://mc-heads.net/avatar/dcb50bd4152647568da3ff27fbe10b31/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/DragonBallZ/64 https://minotar.net/helm/dcb50bd4152647568da3ff27fbe10b31/64 https://crafatar.com/avatars/dcb50bd4152647568da3ff27fbe10b31?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/dragonballz.html">DragonBallZ</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#ebebeb" title="Ghasts"><img src="team_logos/Ghasts.png" alt="" loading="lazy" onerror="this.remove()"></span>Ghasts</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">DL2</span>
+            <span class="avatar" style="--c:#ffaa1e"><span class="avatar-initial">S</span><img src="https://mc-heads.net/avatar/f863ac66a6ee4ab68d97cb291f7a37dd/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/Someb0ddy/64 https://minotar.net/helm/f863ac66a6ee4ab68d97cb291f7a37dd/64 https://crafatar.com/avatars/f863ac66a6ee4ab68d97cb291f7a37dd?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/someb0ddy.html">Someb0ddy</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#ffaa1e" title="Blazes"><img src="team_logos/Blazes.png" alt="" loading="lazy" onerror="this.remove()"></span>Blazes</span>            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card record-col table-card">
+        <div class="rc-head"><h3>Cold Conference</h3></div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">QB1</span>
+            <span class="avatar" style="--c:#28aaa0"><span class="avatar-initial">B</span><img src="https://mc-heads.net/avatar/05e46826addd42bdb269997242161d2b/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/BradTheCool/64 https://minotar.net/helm/05e46826addd42bdb269997242161d2b/64 https://crafatar.com/avatars/05e46826addd42bdb269997242161d2b?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/bradthecool.html">BradTheCool</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#28aaa0" title="Guardians"><img src="team_logos/Guardians.png" alt="" loading="lazy" onerror="this.remove()"></span>Guardians</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">QB2</span>
+            <span class="avatar" style="--c:#5a64a0"><span class="avatar-initial">H</span><img src="https://mc-heads.net/avatar/902654c8db3f4658b5d9d60db699b299/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/Henryvz/64 https://minotar.net/helm/902654c8db3f4658b5d9d60db699b299/64 https://crafatar.com/avatars/902654c8db3f4658b5d9d60db699b299?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/henryvz.html">Henryvz</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#5a64a0" title="Phantoms"><img src="team_logos/Phantoms.png" alt="" loading="lazy" onerror="this.remove()"></span>Phantoms</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">WR1</span>
+            <span class="avatar" style="--c:#28aaa0"><span class="avatar-initial">B</span><img src="https://mc-heads.net/avatar/4926a3a6f30846819461c2853eb5ea16/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/BigPoppaRS/64 https://minotar.net/helm/4926a3a6f30846819461c2853eb5ea16/64 https://crafatar.com/avatars/4926a3a6f30846819461c2853eb5ea16?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/bigpoppars.html">BigPoppaRS</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#28aaa0" title="Guardians"><img src="team_logos/Guardians.png" alt="" loading="lazy" onerror="this.remove()"></span>Guardians</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">WR2</span>
+            <span class="avatar" style="--c:#28aaa0"><span class="avatar-initial">S</span><img src="https://mc-heads.net/avatar/e9fb7768d038401588c376bc77df5eb5/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/slicksters/64 https://minotar.net/helm/e9fb7768d038401588c376bc77df5eb5/64 https://crafatar.com/avatars/e9fb7768d038401588c376bc77df5eb5?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/slicksters.html">slicksters</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#28aaa0" title="Guardians"><img src="team_logos/Guardians.png" alt="" loading="lazy" onerror="this.remove()"></span>Guardians</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">WR3</span>
+            <span class="avatar" style="--c:#78d2f0"><span class="avatar-initial">L</span><img src="https://mc-heads.net/avatar/9aaf7adfa7a5476aa043601264a7c1be/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/L8_Knight/64 https://minotar.net/helm/9aaf7adfa7a5476aa043601264a7c1be/64 https://crafatar.com/avatars/9aaf7adfa7a5476aa043601264a7c1be?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/l8-knight.html">L8_Knight</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#78d2f0" title="Breeze"><img src="team_logos/Breeze.png" alt="" loading="lazy" onerror="this.remove()"></span>Breeze</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">WR4</span>
+            <span class="avatar" style="--c:#78d2f0"><span class="avatar-initial">D</span><img src="https://mc-heads.net/avatar/6f22d2ea9bc74bfeab8c5a391bd2763a/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/DilPM/64 https://minotar.net/helm/6f22d2ea9bc74bfeab8c5a391bd2763a/64 https://crafatar.com/avatars/6f22d2ea9bc74bfeab8c5a391bd2763a?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/dilpm.html">DilPM</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#78d2f0" title="Breeze"><img src="team_logos/Breeze.png" alt="" loading="lazy" onerror="this.remove()"></span>Breeze</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">OL1</span>
+            <span class="avatar" style="--c:#5a64a0"><span class="avatar-initial">V</span><img src="https://mc-heads.net/avatar/f79e278091a84b2fa3866a017ba08034/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/Visai/64 https://minotar.net/helm/f79e278091a84b2fa3866a017ba08034/64 https://crafatar.com/avatars/f79e278091a84b2fa3866a017ba08034?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/visai.html">Visai</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#5a64a0" title="Phantoms"><img src="team_logos/Phantoms.png" alt="" loading="lazy" onerror="this.remove()"></span>Phantoms</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">OL2</span>
+            <span class="avatar" style="--c:#78d2f0"><span class="avatar-initial">R</span><img src="https://mc-heads.net/avatar/3f0e1d2cb5df46c48ed9af5a797a7f81/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/Robby/64 https://minotar.net/helm/3f0e1d2cb5df46c48ed9af5a797a7f81/64 https://crafatar.com/avatars/3f0e1d2cb5df46c48ed9af5a797a7f81?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/robby.html">Robby</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#78d2f0" title="Breeze"><img src="team_logos/Breeze.png" alt="" loading="lazy" onerror="this.remove()"></span>Breeze</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">MLB1</span>
+            <span class="avatar" style="--c:#28aaa0"><span class="avatar-initial">B</span><img src="https://mc-heads.net/avatar/05e46826addd42bdb269997242161d2b/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/BradTheCool/64 https://minotar.net/helm/05e46826addd42bdb269997242161d2b/64 https://crafatar.com/avatars/05e46826addd42bdb269997242161d2b?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/bradthecool.html">BradTheCool</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#28aaa0" title="Guardians"><img src="team_logos/Guardians.png" alt="" loading="lazy" onerror="this.remove()"></span>Guardians</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">MLB2</span>
+            <span class="avatar" style="--c:#78d2f0"><span class="avatar-initial">L</span><img src="https://mc-heads.net/avatar/9aaf7adfa7a5476aa043601264a7c1be/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/L8_Knight/64 https://minotar.net/helm/9aaf7adfa7a5476aa043601264a7c1be/64 https://crafatar.com/avatars/9aaf7adfa7a5476aa043601264a7c1be?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/l8-knight.html">L8_Knight</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#78d2f0" title="Breeze"><img src="team_logos/Breeze.png" alt="" loading="lazy" onerror="this.remove()"></span>Breeze</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">CB1</span>
+            <span class="avatar" style="--c:#28aaa0"><span class="avatar-initial">B</span><img src="https://mc-heads.net/avatar/4926a3a6f30846819461c2853eb5ea16/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/BigPoppaRS/64 https://minotar.net/helm/4926a3a6f30846819461c2853eb5ea16/64 https://crafatar.com/avatars/4926a3a6f30846819461c2853eb5ea16?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/bigpoppars.html">BigPoppaRS</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#28aaa0" title="Guardians"><img src="team_logos/Guardians.png" alt="" loading="lazy" onerror="this.remove()"></span>Guardians</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">CB2</span>
+            <span class="avatar" style="--c:#28aaa0"><span class="avatar-initial">S</span><img src="https://mc-heads.net/avatar/e9fb7768d038401588c376bc77df5eb5/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/slicksters/64 https://minotar.net/helm/e9fb7768d038401588c376bc77df5eb5/64 https://crafatar.com/avatars/e9fb7768d038401588c376bc77df5eb5?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/slicksters.html">slicksters</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#28aaa0" title="Guardians"><img src="team_logos/Guardians.png" alt="" loading="lazy" onerror="this.remove()"></span>Guardians</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">CB3</span>
+            <span class="avatar" style="--c:#78d2f0"><span class="avatar-initial">P</span><img src="https://mc-heads.net/avatar/b3d29e42d5e74a0a8bb636718541df8d/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/purgutory/64 https://minotar.net/helm/b3d29e42d5e74a0a8bb636718541df8d/64 https://crafatar.com/avatars/b3d29e42d5e74a0a8bb636718541df8d?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/purgutory.html">purgutory</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#78d2f0" title="Breeze"><img src="team_logos/Breeze.png" alt="" loading="lazy" onerror="this.remove()"></span>Breeze</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">CB4</span>
+            <span class="avatar" style="--c:#5a64a0"><span class="avatar-initial">J</span><img src="https://mc-heads.net/avatar/514cd68e1458483391d072d4b7e8b80a/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/JigglyMercury/64 https://minotar.net/helm/514cd68e1458483391d072d4b7e8b80a/64 https://crafatar.com/avatars/514cd68e1458483391d072d4b7e8b80a?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/jigglymercury.html">JigglyMercury</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#5a64a0" title="Phantoms"><img src="team_logos/Phantoms.png" alt="" loading="lazy" onerror="this.remove()"></span>Phantoms</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">DL1</span>
+            <span class="avatar" style="--c:#5a64a0"><span class="avatar-initial">V</span><img src="https://mc-heads.net/avatar/f79e278091a84b2fa3866a017ba08034/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/Visai/64 https://minotar.net/helm/f79e278091a84b2fa3866a017ba08034/64 https://crafatar.com/avatars/f79e278091a84b2fa3866a017ba08034?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/visai.html">Visai</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#5a64a0" title="Phantoms"><img src="team_logos/Phantoms.png" alt="" loading="lazy" onerror="this.remove()"></span>Phantoms</span>            </div>
+          </div>
+        </div>
+        <div class="record-item">
+          <div class="player-cell">
+            <span class="aa-pos">DL2</span>
+            <span class="avatar" style="--c:#28aaa0"><span class="avatar-initial">A</span><img src="https://mc-heads.net/avatar/64d1c3c9ac41430a8806d9f33bbfbd80/64" alt="" loading="lazy" referrerpolicy="no-referrer" data-fallback="https://mc-heads.net/avatar/Azwdy/64 https://minotar.net/helm/64d1c3c9ac41430a8806d9f33bbfbd80/64 https://crafatar.com/avatars/64d1c3c9ac41430a8806d9f33bbfbd80?size=64&amp;overlay" onerror="mcHeadFailed(this)"></span>
+            <div style="min-width:0">
+              <div class="pname"><a class="plink" href="players/azwdy.html">Azwdy</a></div>
+<span class="team-tag"><span class="team-mark " style="--c:#28aaa0" title="Guardians"><img src="team_logos/Guardians.png" alt="" loading="lazy" onerror="this.remove()"></span>Guardians</span>            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img class="" src="static/mfl-logo.png" alt="MFL">
+    </a>
+    <div class="footer-text">
+      <div>MSSN &middot; MFL stats updated December 19, 2026 at 18:00 UTC</div>
+      <div class="footer-credit">Made by <strong>NotDew</strong> &middot; &copy; 2026 NotDew. All rights reserved. &middot; <a class="footer-admin" href="../admin/index.html">Admin</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  var GRACE_MS = 3 * 60 * 60 * 1000;
+  document.querySelectorAll('time.local-time').forEach(function (el) {
+    var d = new Date(el.getAttribute('datetime'));
+    if (isNaN(d)) return;
+    if (Date.now() > d.getTime() + GRACE_MS) {
+      var card = el.closest('.game-card');
+      if (card) {
+        var when = card.querySelector('.gc-when'); if (when) when.remove();
+        var st = card.querySelector('.gc-status'); if (st) { st.textContent = 'TBD'; st.className = 'gc-status tbd'; }
+      } else {
+        var tbd = document.createElement('span'); tbd.className = 'faint'; tbd.textContent = 'TBD';
+        el.replaceWith(tbd);
+      }
+      return;
+    }
+    var day = d.toLocaleDateString([], { weekday: 'short', month: 'short', day: 'numeric' });
+    if (el.hasAttribute('data-date-only')) { el.textContent = day + ' \u00b7 time TBD'; return; }
+    var time = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' });
+    el.textContent = day + ' \u00b7 ' + time;
+    el.title = d.toLocaleString();
+  });
+</script>
+<script>
+  document.addEventListener('click', function (e) {
+    document.querySelectorAll('details.league-switch[open]').forEach(function (d) {
+      if (!d.contains(e.target)) d.removeAttribute('open');
+    });
+  });
+</script>
+<script>
+  document.addEventListener('click', function (e) {
+    var card = e.target.closest && e.target.closest('[data-href]');
+    if (!card || (e.target.closest('a') && !e.target.closest('.gc-link'))) return;
+    e.preventDefault();
+    window.location.href = card.getAttribute('data-href');
+  });
+</script>
+<script>
+  document.querySelectorAll('[data-tabs]').forEach(function (bar) {
+    var group = bar.dataset.tabs;
+    bar.addEventListener('click', function (e) {
+      var btn = e.target.closest('.pill-tab');
+      if (!btn) return;
+      bar.querySelectorAll('.pill-tab').forEach(function (b) {
+        var on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on);
+      });
+      document.querySelectorAll('.tab-panel[data-group="' + group + '"]').forEach(function (p) {
+        p.hidden = p.dataset.panel !== btn.dataset.tab;
+      });
+      btn.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'smooth' });
+    });
+  });
+</script>
+</body>
+</html>
